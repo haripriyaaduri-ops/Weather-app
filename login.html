@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+<body>
+
+<h2>Login Page</h2>
+
+<form onsubmit="return validateForm()">
+    Username: <input type="text" id="username"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    <button type="submit">Login</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script>
+function validateForm() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if(user === "" || pass === "") {
+        document.getElementById("error").innerText = "Please fill all fields!";
+        return false;
+    } else {
+        window.location.href = "welcome.html";
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>
